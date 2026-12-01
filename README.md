@@ -1,6 +1,6 @@
 # 刷题计时器（MySQL 版）
 
-双模式刷题计时（单题/整组）+ 悬浮学习计时 + 历史记录 + 错题收藏 + 学习统计（日/周/月）+ 日历备忘 + **题库练习**（题库/题目管理、顺序/随机/错题重练、答题即判、练习记录归档、题目停用/恢复、图片题、行测真题 9 库 27460 题）+ **速算练习**（百化分/分数比较/估算值/平方数，选择+填空，按难度抽题、技巧手册）。数据全部存储在本地 MySQL 数据库，前端通过 Node 后端接口读写，数据再多也不卡顿。
+双模式刷题计时（单题/整组）+ 悬浮学习计时 + 历史记录 + 错题收藏 + 学习统计（日/周/月）+ 日历备忘 + **题库练习**（题库/题目管理、顺序/随机/错题重练、答题即判、练习记录归档、题目停用/恢复、图片题、行测真题 9 库 27460 题）+ **速算练习**（百化分/分数比较/估算值/平方数，选择+填空，按难度抽题、技巧手册）+ **资料管理**（批量上传、文件夹与用途分类、卡片/列表双视图、站内预览）。数据全部存储在本地 MySQL 数据库，前端通过 Node 后端接口读写，数据再多也不卡顿。
 
 本仓库为一仓多版本（统一 `main` 分支管理）：
 
@@ -8,6 +8,7 @@
 | --- | --- | --- | --- |
 | **主版本**（本 README） | 仓库根目录 | 原生 HTML/CSS/JS + Node/Express/MySQL | 双击 `启动.bat` |
 | **web-app 版** | `web-app/` | Vue 3 + TypeScript + Node 前后端分离 | 见 `web-app/README.md` |
+| **小程序版** | `uni-app/` | uni-app（Vue 3 + TS + Vite）→ 微信小程序 | 微信开发者工具导入 `uni-app/dist/dev/mp-weixin` |
 | **app 版** | `app/`（规划中） | 预留 Rust/Tauri | 未开始 |
 
 两个版本共用同一个 MySQL 库 `pomodoro-quiz-timer`，数据互通。
@@ -94,7 +95,7 @@ npm run migrate 旧data.json路径 -- --force
 ```
 ├─ server/              后端（Node + Express + MySQL）
 │  ├─ index.js          服务入口（挂载全部路由 + 全局错误兜底）
-│  ├─ schema.sql        建表 SQL（14 张表：主模式 7 + 练习模式 4 + 速算练习 3）
+│  ├─ schema.sql        建表 SQL（16 张表：计时 3 + 分类 2 + 练习 4 + 速算 3 + 资料 2）
 │  ├─ init-db.js        初始化建库建表脚本
 │  ├─ backup.js         一键备份脚本
 │  ├─ restore.js        一键恢复脚本
@@ -114,6 +115,7 @@ npm run migrate 旧data.json路径 -- --force
 │     ├─ memos.js       日历备忘
 │     ├─ practice.js    练习模式（题库/题目/会话/历史/统计）
 │     ├─ mental.js      速算练习（内置题库/会话/作答/历史/统计）
+│     ├─ materials.js   资料管理（文件夹/上传/预览/下载/用途分类）
 │     └─ data.js        数据导入导出（备份文件格式）
 ├─ public/              前端（纯 HTML/CSS/JS，浏览器直接运行）
 │  ├─ index.html        单页入口（各视图容器 + 组件容器）
@@ -145,6 +147,10 @@ npm run migrate 旧data.json路径 -- --force
 │  └─ README.md         使用说明（含 data/qi-images 图片拷贝指引与种子重导命令）
 ├─ data/                运行数据（备份 JSON + qi-images 题目图片约 256MB；已 gitignore）
 ├─ web-app/             web-app 版（Vue3 + TS + Node 前后端分离，见 web-app/README.md）
+├─ uni-app/             小程序版（uni-app Vue3 + TS + Vite，微信小程序导入 dist/dev/mp-weixin）
+├─ docs/                项目文档（备忘 readme.md、修改记录/按月分章、编码规范、UI 设计规范）
+├─ tools/import-xingce/ 行测真题导入工具（题库源数据见 xingcezhenti-main/）
+├─ record-template/     页面操作录制模板与演示脚本（见 record-template/README.md）
 ├─ .env                 数据库配置（改这里；已被 gitignore，不会上传）
 ├─ .env.example         配置模板（新电脑复制为 .env）
 ├─ .gitignore           已排除 .env / node_modules / data（数据与密码不上传）
